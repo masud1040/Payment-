@@ -1,0 +1,3046 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaySys Premium | Secure Fees Gateway</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- jsPDF for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.5.25/dist/jspdf.plugin.autotable.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --primary-light: #818cf8;
+            --secondary: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-body: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow: 0 20px 40px -20px rgba(0,0,0,0.1);
+            --radius: 16px;
+        }
+
+        [data-bs-theme="dark"] {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #94a3b8;
+            --bg-body: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.98);
+            --glass-border: rgba(30, 41, 59, 0.5);
+            --shadow: 0 20px 40px -20px rgba(0,0,0,0.3);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-body);
+            color: var(--bs-body-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Premium Components --- */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -15px rgba(0,0,0,0.15);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary-custom:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -10px rgba(79, 70, 229, 0.4);
+        }
+        .btn-primary-custom:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        .btn-primary-custom:hover:after {
+            left: 100%;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        .hidden { display: none !important; }
+
+        /* --- Typography --- */
+        .display-1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        @media (max-width: 768px) {
+            .display-1 { font-size: 2.8rem; }
+            .display-4 { font-size: 2.2rem; }
+        }
+
+        /* --- Custom Components --- */
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(var(--bs-primary-rgb), 0.05);
+            transition: all 0.3s;
+        }
+        .checklist-item:hover {
+            background: rgba(var(--bs-primary-rgb), 0.1);
+            transform: translateX(5px);
+        }
+        .checklist-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+        .checklist-icon.checked {
+            background: var(--success);
+            color: white;
+        }
+        .checklist-icon.unchecked {
+            background: var(--bs-secondary-bg);
+            color: var(--bs-secondary-color);
+        }
+
+        /* --- Payment Cards --- */
+        .payment-method-card {
+            border: 2px solid var(--bs-border-color);
+            border-radius: 12px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--card-bg);
+            height: 100%;
+            position: relative;
+        }
+        .payment-method-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -10px rgba(79, 70, 229, 0.15);
+        }
+        .payment-method-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(99, 102, 241, 0.05) 100%);
+        }
+        .payment-method-card.selected:before {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 24px;
+            height: 24px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .payment-method-logo {
+            height: 40px;
+            margin-bottom: 15px;
+            object-fit: contain;
+        }
+
+        /* --- Fee Calculation --- */
+        .fee-calculation-box {
+            background: var(--card-bg);
+            border: 2px solid var(--bs-border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        .fee-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .fee-item:last-child {
+            border-bottom: none;
+        }
+        .fee-item.total {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.3rem;
+            padding-top: 15px;
+            border-top: 2px solid var(--bs-border-color);
+        }
+
+        /* --- Admin Tables --- */
+        .admin-table {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .admin-table th {
+            background: var(--bs-tertiary-bg);
+            padding: 15px 20px;
+            font-weight: 600;
+            color: var(--bs-secondary-color);
+            border-bottom: 2px solid var(--bs-border-color);
+        }
+        .admin-table td {
+            padding: 15px 20px;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+        .admin-table tr:hover {
+            background: var(--bs-tertiary-bg);
+        }
+
+        /* --- Receipt Styles (Fixed for PDF) --- */
+        .receipt-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+        .receipt-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .receipt-body {
+            padding: 40px;
+        }
+        .receipt-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+            padding: 30px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+        @media (max-width: 768px) {
+            .receipt-details { grid-template-columns: 1fr; }
+        }
+        .receipt-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+        .receipt-table th {
+            background: #f1f5f9;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .receipt-table td {
+            padding: 15px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .receipt-footer {
+            border-top: 2px solid #e2e8f0;
+            padding-top: 30px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .signature-area {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px dashed #cbd5e1;
+            text-align: center;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 80px 0 30px;
+            margin-top: 100px;
+            position: relative;
+        }
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .footer-contact {
+            margin: 20px 0;
+        }
+        .footer-hours {
+            border-left: 2px solid #334155;
+            padding-left: 25px;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .glass-card { padding: 1.5rem !important; }
+            .checklist-item { padding: 12px; }
+            .footer-hours {
+                border-left: none;
+                padding-left: 0;
+                border-top: 2px solid #334155;
+                padding-top: 20px;
+                margin-top: 20px;
+            }
+            .receipt-header,
+            .receipt-body {
+                padding: 25px;
+            }
+            /* Mobile sticky fix */
+            .sticky-top {
+                position: relative;
+            }
+        }
+
+        /* --- Loading Spinner --- */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bs-tertiary-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        /* --- Print Styles --- */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .receipt-container, .receipt-container * {
+                visibility: visible;
+            }
+            .receipt-container {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* --- Theme Toggle --- */
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .theme-toggle-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        .theme-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Confirmation Modal --- */
+        .confirmation-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .confirmation-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            text-align: center;
+        }
+        .confirmation-icon {
+            font-size: 80px;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Theme Toggle -->
+<div class="theme-toggle">
+    <button class="theme-toggle-btn" onclick="App.ui.toggleTheme()">
+        <i class="bi bi-moon-stars"></i>
+    </button>
+</div>
+
+<!-- Maintenance Overlay -->
+<div id="maint-overlay" class="hidden fixed-top w-100 h-100 bg-dark d-flex flex-column align-items-center justify-content-center text-white z-3">
+    <div class="text-center">
+        <i class="bi bi-cone-striped display-1 text-warning mb-3"></i>
+        <h2 class="fw-bold mb-3">System Under Maintenance</h2>
+        <p class="lead mb-4">We're upgrading our system to serve you better.</p>
+        <p class="text-white-50">Please check back in a few hours.</p>
+        <a href="#" onclick="location.reload()" class="btn btn-outline-light mt-3">Refresh Page</a>
+    </div>
+</div>
+
+<!-- Welcome Screen -->
+<div id="screen-welcome" class="min-vh-100 d-flex align-items-center justify-content-center p-3">
+    <div class="glass-card p-5 fade-in w-100" style="max-width: 500px;">
+        <div class="text-center mb-4">
+            <div class="gradient-bg d-inline-flex p-4 rounded-circle mb-4">
+                <i class="bi bi-shield-check text-white fs-1"></i>
+            </div>
+            <h3 class="fw-bold mb-2">Secure Payment Gateway</h3>
+            <p class="text-muted">Select your department to proceed with payment</p>
+        </div>
+        <form onsubmit="event.preventDefault(); App.session.init();">
+            <div class="mb-4">
+                <label class="fw-bold small mb-2">Your Full Name</label>
+                <input id="init-name" class="form-control form-control-lg" placeholder="Enter your full name" required>
+            </div>
+            <div class="mb-4">
+                <label class="fw-bold small mb-2">Payment Purpose</label>
+                <select id="init-dept" class="form-select form-select-lg" required>
+                    <option value="">Select Department...</option>
+                </select>
+            </div>
+            <button class="btn-primary-custom w-100 btn-lg">
+                <span class="d-flex align-items-center justify-content-center">
+                    Proceed to Payment
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </span>
+            </button>
+        </form>
+        <div class="text-center mt-4">
+            <button onclick="App.router.go('login')" class="btn btn-link text-decoration-none">
+                <i class="bi bi-shield-lock me-1"></i> Admin Access
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Main App Screen -->
+<div id="screen-app" class="hidden">
+    <nav class="navbar navbar-expand-lg bg-body border-bottom sticky-top py-3 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary d-flex align-items-center" href="#">
+                <div class="gradient-bg rounded-circle p-2 me-3">
+                    <i class="bi bi-wallet2 text-white"></i>
+                </div>
+                <div>
+                    <div class="h5 mb-0" id="nav-dept-name">PaySys</div>
+                    <small class="text-muted">Secure Payment Gateway</small>
+                </div>
+            </a>
+            <button class="btn btn-outline-danger rounded-pill px-4" onclick="location.reload()">
+                <i class="bi bi-box-arrow-right me-2"></i> Exit
+            </button>
+        </div>
+    </nav>
+
+    <!-- Home View -->
+    <div id="view-home" class="fade-in">
+        <!-- Hero Section -->
+        <section class="py-5 py-lg-6 gradient-bg">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <span class="badge bg-white text-primary border-0 rounded-pill px-4 py-2 mb-3">
+                            <i class="bi bi-shield-check me-2"></i> Official Gateway
+                        </span>
+                        <h1 class="display-4 fw-bold text-white mb-4" id="hero-title">Ready to pay your fees?</h1>
+                        <p class="lead text-white-80 mb-5" id="hero-desc">Join hundreds of students using our secure payment system. Fast, reliable, and trusted.</p>
+                        <button onclick="App.router.showView('payment')" class="btn btn-light btn-lg rounded-pill px-5">
+                            Get Started Now <i class="bi bi-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <img id="hero-image" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="img-fluid" style="max-height: 400px;" alt="Payment Illustration">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-5 py-lg-6 bg-body">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold mb-3">Why Students Choose Us</h2>
+                    <p class="lead text-muted">Built with modern technology to make your payment experience seamless and secure</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="checklist-item">
+                            <div class="checklist-icon checked">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+                            <div class="checklist-content">
+                                <h5 class="fw-bold" id="checklist-dept-name">Department Payment</h5>
+                                <p id="checklist-dept-detail">Secure payment processing</p>
+                            </div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-icon unchecked">
+                                <i class="bi bi-dash-lg"></i>
+                            </div>
+                            <div class="checklist-content">
+                                <h5 class="fw-bold">Bank-Level Security</h5>
+                                <p>Your transactions are encrypted and protected with military-grade security</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="checklist-item">
+                            <div class="checklist-icon checked">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+                            <div class="checklist-content">
+                                <h5 class="fw-bold">Real-Time Updates</h5>
+                                <p>Track your payment status instantly via email & SMS notifications</p>
+                            </div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-icon checked">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+                            <div class="checklist-content">
+                                <h5 class="fw-bold">Digital Receipt</h5>
+                                <p>Automatic receipt generation upon successful payment completion</p>
+                            </div>
+                        </div>
+                        <div class="checklist-item">
+                            <div class="checklist-icon checked">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+                            <div class="checklist-content">
+                                <h5 class="fw-bold">Instant Processing</h5>
+                                <p>Get payment confirmation within 24 hours with priority support</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section class="py-5 py-lg-6">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 fw-bold mb-3">Simple 3-Step Process</h2>
+                    <p class="lead text-muted">Complete your payment in three straightforward steps</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="glass-card p-5 text-center h-100">
+                            <div class="display-1 text-primary mb-4">01</div>
+                            <h4 class="fw-bold mb-3">Submit Request</h4>
+                            <p class="text-muted">Fill out the payment form with your verified student details.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="glass-card p-5 text-center h-100">
+                            <div class="display-1 text-primary mb-4">02</div>
+                            <h4 class="fw-bold mb-3">Make Payment</h4>
+                            <p class="text-muted">Transfer amount via bKash, Nagad or Rocket to the shown number.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="glass-card p-5 text-center h-100">
+                            <div class="display-1 text-primary mb-4">03</div>
+                            <h4 class="fw-bold mb-3">Get Receipt</h4>
+                            <p class="text-muted">System verifies the transaction and generates your digital receipt.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Payment View -->
+    <div id="view-payment" class="container py-5 hidden fade-in">
+        <button onclick="App.router.showView('home')" class="btn btn-outline-primary rounded-pill px-4 mb-4">
+            <i class="bi bi-arrow-left me-2"></i> Back to Home
+        </button>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="glass-card p-4 p-md-5">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="gradient-bg rounded-circle p-3 me-3">
+                            <i class="bi bi-credit-card text-white fs-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="fw-bold mb-0">Payment Form</h4>
+                            <p class="text-muted mb-0">Fill in your details to proceed with payment</p>
+                        </div>
+                    </div>
+                    <form id="pay-form" onsubmit="event.preventDefault(); App.logic.submitPayment()">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="small fw-bold">Full Name</label>
+                                <input id="p-name" class="form-control" readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small fw-bold">Student ID</label>
+                                <input id="p-sid" class="form-control" placeholder="Enter your student ID" required>
+                            </div>
+                            
+                            <div id="custom-fields-area" class="col-12 row g-3 p-0 m-0"></div>
+
+                            <div class="col-md-6">
+                                <label class="small fw-bold">Student Type</label>
+                                <select id="p-type" class="form-select" onchange="App.logic.calculateFee()">
+                                    <option value="Regular">Regular Student</option>
+                                    <option value="Job">Job Holder</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="small fw-bold">Base Fee Type</label>
+                                <select id="p-fee-type" class="form-select" onchange="App.logic.calculateFee()">
+                                    <option value="exam">Exam Fee</option>
+                                    <option value="semester">Semester Fee</option>
+                                    <option value="event">Event Fee</option>
+                                    <option value="library">Library Fee</option>
+                                </select>
+                            </div>
+
+                            <!-- Payment Methods -->
+                            <div class="col-12">
+                                <label class="small fw-bold mb-3 d-block">Payment Method *</label>
+                                <div id="payment-methods-container" class="row g-3">
+                                    <!-- Dynamic payment methods will be loaded here -->
+                                </div>
+                            </div>
+
+                            <!-- Fee Calculation -->
+                            <div class="col-12 mt-4">
+                                <div class="fee-calculation-box">
+                                    <h6 class="fw-bold mb-4">Fee Calculation Details</h6>
+                                    <div class="fee-item">
+                                        <span id="fee-type-label">Base Exam Fee:</span>
+                                        <span id="c-base">৳0</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span id="c-method-label">Cashout Charge (0%):</span>
+                                        <span id="c-charge">৳0</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span>Maintenance Charge:</span>
+                                        <span id="c-maintenance">৳10</span>
+                                    </div>
+                                    <div class="fee-item">
+                                        <span>Total Service Charge:</span>
+                                        <span id="c-service-total">৳0</span>
+                                    </div>
+                                    <div class="fee-item total">
+                                        <span>Total Amount to Pay:</span>
+                                        <span id="c-total">৳0</span>
+                                    </div>
+                                </div>
+                                <p class="text-muted small mt-3">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    All charges are calculated based on your selected payment method and student type.
+                                </p>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="small fw-bold">Transaction ID</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="bi bi-receipt"></i>
+                                    </span>
+                                    <input id="p-trx" class="form-control" placeholder="Enter transaction ID (e.g., 8JKS99KL)" required>
+                                </div>
+                                <small class="text-muted">This is the transaction ID from your mobile banking app</small>
+                            </div>
+                            
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn-primary-custom w-100 py-3">
+                                    <i class="bi bi-lock me-2"></i> Submit Secure Payment
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="glass-card p-4 h-100">
+                    <h5 class="fw-bold mb-4">Need Assistance?</h5>
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-3">
+                                <i class="bi bi-headset text-primary"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">24/7 Support</h6>
+                                <p class="text-muted small mb-0">We're here to help you anytime</p>
+                            </div>
+                        </div>
+                        <p class="small text-muted mb-0">
+                            <i class="bi bi-telephone me-2"></i> 
+                            <span id="disp-phone">+880 31-123456</span>
+                        </p>
+                        <p class="small text-muted mb-3">
+                            <i class="bi bi-envelope me-2"></i> 
+                            <span id="disp-email">support@example.com</span>
+                        </p>
+                    </div>
+                    <div class="border-top pt-3">
+                        <h6 class="fw-bold mb-3">Payment Guidelines</h6>
+                        <ul class="small text-muted ps-3 mb-0">
+                            <li>Keep your transaction ID safe</li>
+                            <li>Use exact amount shown above</li>
+                            <li>Double-check payment number</li>
+                            <li>Contact support if transaction fails</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="app-footer">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="footer-logo">PaySys</div>
+                    <p class="text-white-50">Secure digital payment gateway for educational institutions</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white fw-bold mb-3" id="footer-dept-name">Department Payment</h5>
+                    <p class="text-white-50 small mb-3" id="footer-dept-desc">Modern payment system. Secure, fast, and reliable.</p>
+                    <div class="footer-contact">
+                        <p class="text-white-50 small mb-1">
+                            <i class="bi bi-telephone me-2"></i> 
+                            <span id="footer-phone">+880 31-123456</span>
+                        </p>
+                        <p class="text-white-50 small mb-1">
+                            <i class="bi bi-envelope me-2"></i> 
+                            <span id="footer-email">support@example.com</span>
+                        </p>
+                        <p class="text-white-50 small mb-0">
+                            <i class="bi bi-geo-alt me-2"></i> 
+                            <span id="footer-address">Dhaka, Bangladesh</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4 footer-hours">
+                    <h5 class="text-white fw-bold mb-3">Service Hours</h5>
+                    <p class="text-white-50 small mb-0">Monday - Friday</p>
+                    <p class="text-white-50 small mb-2">9:00 AM - 5:00 PM</p>
+                    <p class="text-white-50 small mb-0">Online Support: 24/7</p>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-4 text-center text-white-50 small">
+                © 2024 <span id="footer-copyright-dept">PaySys</span> Payment Service. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- Login Screen -->
+<div id="screen-login" class="hidden min-vh-100 d-flex align-items-center justify-content-center p-3">
+    <div class="glass-card p-5 w-100 fade-in" style="max-width: 450px;">
+        <div class="text-center mb-4">
+            <div class="gradient-bg d-inline-flex p-3 rounded-circle mb-3">
+                <i class="bi bi-shield-lock text-white fs-3"></i>
+            </div>
+            <h3 class="fw-bold mb-2">Admin Portal</h3>
+            <p class="text-muted">Sign in to access the admin dashboard</p>
+        </div>
+        <form onsubmit="event.preventDefault(); App.auth.login()">
+            <div class="mb-3">
+                <label class="small fw-bold">Email Address</label>
+                <input id="login-email" type="email" class="form-control" placeholder="admin@example.com" required>
+            </div>
+            <div class="mb-4">
+                <label class="small fw-bold">Password</label>
+                <input id="login-pass" type="password" class="form-control" placeholder="Enter your password" required>
+            </div>
+            <button class="btn-primary-custom w-100">
+                <i class="bi bi-lock me-2"></i> Secure Login
+            </button>
+        </form>
+        <div class="text-center mt-4">
+            <button onclick="location.reload()" class="btn btn-link text-decoration-none text-muted">
+                <i class="bi bi-arrow-left me-1"></i> Back to Main Site
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Dashboard -->
+<div id="screen-admin" class="hidden min-vh-100 bg-body">
+    <div class="container-fluid py-4">
+        <!-- Admin Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Admin Dashboard</h2>
+                <div class="d-flex align-items-center">
+                    <span class="badge gradient-bg border-0 me-2" id="admin-role-badge">System Admin</span>
+                    <span class="text-muted small" id="admin-dept-name">Department Management</span>
+                </div>
+            </div>
+            <div class="d-flex gap-2">
+                <button onclick="App.router.go('welcome')" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-globe me-1"></i> View Site
+                </button>
+                <button onclick="location.reload()" class="btn btn-outline-danger btn-sm">
+                    <i class="bi bi-box-arrow-right me-1"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <ul class="nav nav-pills mb-4 bg-body p-2 rounded-3 shadow-sm" id="admin-tabs">
+            <li class="nav-item">
+                <button class="nav-link active" onclick="App.ui.switchAdminTab('dashboard')">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </button>
+            </li>
+            <li class="nav-item dept-only">
+                <button class="nav-link" onclick="App.ui.switchAdminTab('payments')">
+                    <i class="bi bi-credit-card me-2"></i> Student Payments
+                </button>
+            </li>
+            <li class="nav-item dept-only">
+                <button class="nav-link" onclick="App.ui.switchAdminTab('students')">
+                    <i class="bi bi-people me-2"></i> Manage Students
+                </button>
+            </li>
+            <li class="nav-item dept-only">
+                <button class="nav-link" onclick="App.ui.switchAdminTab('methods')">
+                    <i class="bi bi-wallet2 me-2"></i> Payment Methods
+                </button>
+            </li>
+            <li class="nav-item dept-only">
+                <button class="nav-link" onclick="App.ui.switchAdminTab('fees')">
+                    <i class="bi bi-calculator me-2"></i> Fee Settings
+                </button>
+            </li>
+            <li class="nav-item dept-only">
+                <button class="nav-link" onclick="App.ui.switchAdminTab('builder')">
+                    <i class="bi bi-pencil-square me-2"></i> Form Builder
+                </button>
+            </li>
+            <li class="nav-item dept-only">
+                <button class="nav-link" onclick="App.ui.switchAdminTab('receipts')">
+                    <i class="bi bi-receipt me-2"></i> Generate Receipts
+                </button>
+            </li>
+            <li class="nav-item dept-only">
+                <button class="nav-link" onclick="App.ui.switchAdminTab('settings')">
+                    <i class="bi bi-gear me-2"></i> Settings
+                </button>
+            </li>
+            <li class="nav-item master-only">
+                <button class="nav-link" onclick="App.ui.switchAdminTab('master')">
+                    <i class="bi bi-building me-2"></i> Departments
+                </button>
+            </li>
+        </ul>
+
+        <!-- Dashboard Tab -->
+        <div id="tab-dashboard" class="admin-view fade-in">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                <i class="bi bi-credit-card text-primary fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-muted mb-1">Total Payments</h6>
+                                <h2 class="fw-bold mb-0" id="stat-total">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+                                <i class="bi bi-cash-coin text-success fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-muted mb-1">Total Revenue</h6>
+                                <h2 class="fw-bold text-success mb-0" id="stat-rev">৳0</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-warning bg-opacity-10 rounded-circle p-3 me-3">
+                                <i class="bi bi-people text-warning fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-muted mb-1">Total Students</h6>
+                                <h2 class="fw-bold mb-0" id="stat-students">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card p-4">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-info bg-opacity-10 rounded-circle p-3 me-3">
+                                <i class="bi bi-wallet2 text-info fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-muted mb-1">Active Methods</h6>
+                                <h2 class="fw-bold mb-0" id="stat-methods">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3">Recent Payments</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Student</th>
+                                        <th>ID</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-payments"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Payments Tab -->
+        <div id="tab-payments" class="admin-view hidden fade-in">
+            <div class="glass-card p-0 overflow-hidden">
+                <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0">All Student Payments</h5>
+                    <div>
+                        <button class="btn btn-sm btn-outline-primary me-2" onclick="App.ui.exportPaymentsCSV()">
+                            <i class="bi bi-file-earmark-excel me-1"></i> Export CSV
+                        </button>
+                        <button class="btn btn-sm btn-primary" onclick="App.ui.exportPaymentsPDF()">
+                            <i class="bi bi-file-pdf me-1"></i> Export PDF
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">Date</th>
+                                <th>Student Name</th>
+                                <th>Student ID</th>
+                                <th>Type</th>
+                                <th>Fee Type</th>
+                                <th>Payment Method</th>
+                                <th>Transaction ID</th>
+                                <th>Amount</th>
+                                <th class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payment-table"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manage Students Tab -->
+        <div id="tab-students" class="admin-view hidden fade-in">
+            <div class="row">
+                <div class="col-12">
+                    <div class="glass-card p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold mb-0">Manage Students</h5>
+                            <button class="btn btn-sm btn-primary" onclick="App.ui.openStudentModal()">
+                                <i class="bi bi-plus-circle me-1"></i> Add Student
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Student ID</th>
+                                        <th>Full Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Type</th>
+                                        <th>Registered</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="student-table"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Methods Tab -->
+        <div id="tab-methods" class="admin-view hidden fade-in">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3">Add Payment Method</h5>
+                        <form onsubmit="event.preventDefault(); App.logic.addPaymentMethod()">
+                            <div class="mb-3">
+                                <label class="small fw-bold">Method Name</label>
+                                <input id="pm-name" class="form-control" placeholder="e.g., bKash, Nagad" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold">Account Number</label>
+                                <input id="pm-number" class="form-control" placeholder="01XXXXXXXXX" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold">Cashout Charge (%)</label>
+                                <input id="pm-charge" type="number" step="0.01" class="form-control" placeholder="1.25" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold">Logo URL</label>
+                                <input id="pm-logo" class="form-control" placeholder="https://example.com/logo.png">
+                                <small class="text-muted">Leave empty for default icon</small>
+                            </div>
+                            <button class="btn-primary-custom w-100">Add Method</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3">Active Payment Methods</h5>
+                        <div id="payment-methods-list" class="row g-3">
+                            <!-- Methods will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fee Settings Tab -->
+        <div id="tab-fees" class="admin-view hidden fade-in">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3">Base Fee Configuration</h5>
+                        <form onsubmit="event.preventDefault(); App.logic.saveFeeSettings()">
+                            <div class="mb-3">
+                                <label class="small fw-bold">Maintenance Fee</label>
+                                <input id="set-maintenance" type="number" class="form-control" value="10">
+                            </div>
+                            <div id="base-fee-types-container">
+                                <!-- Dynamic base fee types will be loaded here -->
+                            </div>
+                            <div class="mt-3">
+                                <button type="button" class="btn btn-outline-primary btn-sm w-100" onclick="App.ui.addBaseFeeType()">
+                                    <i class="bi bi-plus-circle me-1"></i> Add New Fee Type
+                                </button>
+                            </div>
+                            <button class="btn-primary-custom w-100 mt-4">Save Fee Settings</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3">Student Type Fees</h5>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Fee Type</th>
+                                        <th>Regular</th>
+                                        <th>Job Holder</th>
+                                        <th>Other</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fee-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Builder Tab -->
+        <div id="tab-builder" class="admin-view hidden fade-in">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3">Add Custom Field</h5>
+                        <form onsubmit="event.preventDefault(); App.logic.addCustomField()">
+                            <div class="mb-2">
+                                <label class="small fw-bold">Label Name</label>
+                                <input id="cf-label" class="form-control" placeholder="e.g. Roll Number" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="small fw-bold">Input Type</label>
+                                <select id="cf-type" class="form-select" onchange="App.ui.toggleOptionsInput()">
+                                    <option value="text">Text Box</option>
+                                    <option value="select">Dropdown</option>
+                                    <option value="checkbox">Checkbox</option>
+                                    <option value="email">Email</option>
+                                    <option value="tel">Phone Number</option>
+                                </select>
+                            </div>
+                            <div class="mb-3 hidden" id="cf-options-group">
+                                <label class="small fw-bold">Options (comma separated)</label>
+                                <input id="cf-options" class="form-control" placeholder="Option 1, Option 2">
+                            </div>
+                            <button class="btn-primary-custom w-100">Add Field</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3">Active Form Fields</h5>
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle me-2"></i>
+                            These fields will appear in the payment form for students.
+                        </div>
+                        <ul id="custom-field-list" class="list-group"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generate Receipts Tab -->
+        <div id="tab-receipts" class="admin-view hidden fade-in">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3">Generate Receipt</h5>
+                        <form onsubmit="event.preventDefault(); App.logic.generateReceipt()">
+                            <div class="mb-3">
+                                <label class="small fw-bold">Select Payment</label>
+                                <select id="receipt-payment" class="form-select" required>
+                                    <option value="">Select a payment...</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold">Valid Until</label>
+                                <input id="receipt-valid" type="date" class="form-control" required>
+                            </div>
+                            <button class="btn-primary-custom w-100">
+                                <i class="bi bi-receipt me-2"></i> Generate Receipt
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3">Receipt Preview</h5>
+                        <div id="receipt-preview" class="receipt-container">
+                            <!-- Receipt will be generated here -->
+                            <div class="text-center p-5">
+                                <i class="bi bi-receipt text-muted display-1"></i>
+                                <p class="text-muted mt-3">Select a payment to preview receipt</p>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-end">
+                            <button id="print-receipt" class="btn btn-outline-primary me-2 hidden" onclick="App.ui.printReceipt()">
+                                <i class="bi bi-printer me-2"></i> Print
+                            </button>
+                            <button id="save-pdf" class="btn btn-primary hidden" onclick="App.ui.saveAsPDF()">
+                                <i class="bi bi-file-pdf me-2"></i> Save as PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="tab-settings" class="admin-view hidden fade-in">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3">Department Settings</h5>
+                        <form onsubmit="event.preventDefault(); App.logic.saveDeptSettings()">
+                            <div class="mb-3">
+                                <label class="small fw-bold">Department Name</label>
+                                <input id="set-dept-name" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold">Description</label>
+                                <textarea id="set-desc" class="form-control" rows="3"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold">Contact Phone</label>
+                                <input id="set-phone" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold">Email Address</label>
+                                <input id="set-email" class="form-control" type="email">
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold">Address</label>
+                                <input id="set-address" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold">Hero Image URL</label>
+                                <input id="set-hero-image" class="form-control" type="url" placeholder="https://example.com/image.jpg">
+                                <small class="text-muted">Change the hero section image</small>
+                            </div>
+                            <div class="form-check form-switch mb-4">
+                                <input class="form-check-input" type="checkbox" id="dept-maint-toggle">
+                                <label class="form-check-label fw-bold">Enable Maintenance Mode</label>
+                                <small class="text-muted d-block">When enabled, users cannot access this department</small>
+                            </div>
+                            <button class="btn-primary-custom w-100">Save Settings</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3">Reports & Export</h5>
+                        <div class="mb-4">
+                            <h6 class="fw-bold">Export Payment Data</h6>
+                            <p class="text-muted small">Generate comprehensive report of all payments</p>
+                            <button class="btn btn-outline-primary w-100 mb-2" onclick="App.ui.exportPaymentsCSV()">
+                                <i class="bi bi-file-earmark-excel me-2"></i> Export as CSV
+                            </button>
+                            <button class="btn btn-outline-primary w-100" onclick="App.ui.generatePaymentReportPDF()">
+                                <i class="bi bi-file-pdf me-2"></i> Generate PDF Report
+                            </button>
+                        </div>
+                        <div class="border-top pt-3">
+                            <h6 class="fw-bold">Statistics</h6>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="bg-light p-3 rounded text-center">
+                                        <div class="h4 fw-bold text-primary" id="stat-today">0</div>
+                                        <small class="text-muted">Today's Payments</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-light p-3 rounded text-center">
+                                        <div class="h4 fw-bold text-success" id="stat-month">0</div>
+                                        <small class="text-muted">This Month</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Master Department Management -->
+        <div id="tab-master" class="admin-view hidden fade-in">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3">Create New Department</h5>
+                        <form onsubmit="event.preventDefault(); App.logic.addDept()">
+                            <div class="mb-3">
+                                <label class="small fw-bold">Department Name</label>
+                                <input id="new-dept-name" class="form-control" placeholder="e.g., Exam Department" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold">Admin Email</label>
+                                <input id="new-dept-email" class="form-control" type="email" placeholder="admin@department.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold">Password</label>
+                                <input id="new-dept-pass" class="form-control" type="password" placeholder="Set admin password" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold">Hero Section Text</label>
+                                <input id="new-dept-hero" class="form-control" placeholder="e.g., exam fees, semester fees">
+                                <small class="text-muted">This will appear in the hero section</small>
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold">Hero Image URL</label>
+                                <input id="new-dept-image" class="form-control" placeholder="https://example.com/image.jpg">
+                            </div>
+                            <button class="btn btn-dark w-100">
+                                <i class="bi bi-plus-circle me-2"></i> Create Department
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="glass-card p-0 overflow-hidden">
+                        <div class="p-4 border-bottom">
+                            <h5 class="fw-bold mb-0">All Departments</h5>
+                        </div>
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-3">Department Name</th>
+                                    <th>Admin Email</th>
+                                    <th>Students</th>
+                                    <th>Payments</th>
+                                    <th>Status</th>
+                                    <th class="text-end pe-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dept-list-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Student Modal -->
+<div class="modal fade" id="studentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content glass-card border-0">
+            <div class="modal-header border-0">
+                <h5 class="fw-bold" id="studentModalTitle">Add Student</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="student-id">
+                <div class="mb-3">
+                    <label class="small fw-bold">Student ID</label>
+                    <input id="student-sid" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="small fw-bold">Full Name</label>
+                    <input id="student-name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="small fw-bold">Email Address</label>
+                    <input id="student-email" type="email" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="small fw-bold">Phone Number</label>
+                    <input id="student-phone" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="small fw-bold">Address</label>
+                                    <textarea id="student-address" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="small fw-bold">Student Type</label>
+                    <select id="student-type" class="form-select">
+                        <option value="Regular">Regular</option>
+                        <option value="Job">Job Holder</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <button onclick="App.logic.saveStudent()" class="btn-primary-custom w-100">Save Student</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payment Edit Modal -->
+<div class="modal fade" id="paymentEditModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content glass-card border-0">
+            <div class="modal-header border-0">
+                <h5 class="fw-bold">Edit Payment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="small fw-bold">Student Name</label>
+                        <input id="edit-name" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small fw-bold">Student ID</label>
+                        <input id="edit-sid" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small fw-bold">Amount</label>
+                        <input id="edit-amount" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small fw-bold">Transaction ID</label>
+                        <input id="edit-trx" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small fw-bold">Status</label>
+                        <select id="edit-status" class="form-select">
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                            <option value="failed">Failed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button onclick="App.logic.updatePayment()" class="btn-primary-custom w-100">Update Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap & AOS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Main Application Script -->
+<script>
+    /**
+     * PaySys Premium - Complete Payment System
+     * Version 3.0 - All Bugs Fixed with Backend Ready Structure
+     */
+    
+    // Initialize AOS
+    AOS.init({
+        duration: 800,
+        once: true
+    });
+
+    // Backend API Configuration
+    const API_CONFIG = {
+        BASE_URL: 'http://localhost:7700', // Change this to your backend URL
+        ENDPOINTS: {
+            login: '/api/auth/login',
+            departments: '/api/departments',
+            payments: '/api/payments',
+            students: '/api/students',
+            receipts: '/api/receipts',
+            settings: '/api/settings'
+        }
+    };
+
+    const DB = {
+        CONFIG: 'ps_config_v3',
+        DEPTS: 'ps_depts_v3',
+        PAYMENTS: 'ps_payments_v3',
+        STUDENTS: 'ps_students_v3',
+        RECEIPTS: 'ps_receipts_v3'
+    };
+
+    const App = {
+        state: {
+            user: null,
+            activeDept: null,
+            guestName: '',
+            receiptCounter: 1000,
+            currentPayment: null
+        },
+
+        init: () => {
+            // Initialize theme
+            App.ui.initTheme();
+            
+            // Initialize databases
+            App.initializeDatabases();
+            
+            // Check global maintenance
+            const config = JSON.parse(localStorage.getItem(DB.CONFIG));
+            if (config && config.maintenance) {
+                document.getElementById('maint-overlay').classList.remove('hidden');
+                document.getElementById('screen-welcome').classList.add('hidden');
+                return;
+            }
+
+            // Populate departments dropdown
+            App.loadDepartments();
+        },
+
+        initializeDatabases: () => {
+            // Initialize config
+            if (!localStorage.getItem(DB.CONFIG)) {
+                localStorage.setItem(DB.CONFIG, JSON.stringify({
+                    maintenance: false,
+                    receiptCounter: 1000
+                }));
+            }
+
+            // Initialize departments
+            if (!localStorage.getItem(DB.DEPTS)) {
+                const defaultDepts = [
+                    { 
+                        id: 'd1',
+                        name: 'CPI Payment',
+                        adminEmail: 'admin@cpi.edu',
+                        password: '123',
+                        heroText: 'exam fees',
+                        description: 'Modern exam fee payment system for Chittagong Polytechnic Institute students.',
+                        contactEmail: 'support@cluderzone.info',
+                        phone: '+880 31-123456',
+                        address: 'Chittagong, Bangladesh',
+                        heroImage: 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png',
+                        maintenance: false,
+                        maintenanceFee: 10,
+                        paymentMethods: [
+                            { id: 'pm1', name: 'bKash', number: '01333771799', charge: 1.85, logo: 'https://freepnglogo.com/images/all_img/1701670291bkash-app-logo-png.png' },
+                            { id: 'pm2', name: 'Nagad', number: '01333771799', charge: 1.2, logo: 'https://freepnglogo.com/images/all_img/1701669677nagad-logo-png.png' },
+                            { id: 'pm3', name: 'Rocket', number: '01617720722', charge: 1.25, logo: 'https://logos-world.net/wp-content/uploads/2022/07/DBBL-Rocket-Logo.png' }
+                        ],
+                        baseFeeTypes: [
+                            { id: 'ft1', name: 'Exam Fee', regular: 2505, job: 3000, other: 3500 },
+                            { id: 'ft2', name: 'Semester Fee', regular: 5000, job: 6000, other: 7000 },
+                            { id: 'ft3', name: 'Event Fee', regular: 500, job: 600, other: 700 }
+                        ],
+                        customFields: []
+                    }
+                ];
+                localStorage.setItem(DB.DEPTS, JSON.stringify(defaultDepts));
+            }
+
+            // Initialize payments
+            if (!localStorage.getItem(DB.PAYMENTS)) {
+                localStorage.setItem(DB.PAYMENTS, JSON.stringify([]));
+            }
+
+            // Initialize students
+            if (!localStorage.getItem(DB.STUDENTS)) {
+                localStorage.setItem(DB.STUDENTS, JSON.stringify([]));
+            }
+
+            // Initialize receipts
+            if (!localStorage.getItem(DB.RECEIPTS)) {
+                localStorage.setItem(DB.RECEIPTS, JSON.stringify([]));
+            }
+        },
+
+        loadDepartments: () => {
+            const depts = JSON.parse(localStorage.getItem(DB.DEPTS) || '[]');
+            const select = document.getElementById('init-dept');
+            select.innerHTML = '<option value="">Select Department...</option>' + 
+                depts.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+        },
+
+        session: {
+            init: () => {
+                const name = document.getElementById('init-name').value.trim();
+                const deptId = document.getElementById('init-dept').value;
+                
+                if (!name || !deptId) {
+                    App.showToast('Please fill all fields', 'warning');
+                    return;
+                }
+
+                App.state.guestName = name;
+                const depts = JSON.parse(localStorage.getItem(DB.DEPTS));
+                App.state.activeDept = depts.find(d => d.id === deptId);
+
+                if (!App.state.activeDept) {
+                    App.showToast('Department not found', 'error');
+                    return;
+                }
+
+                // Check department maintenance
+                if (App.state.activeDept.maintenance) {
+                    document.getElementById('maint-overlay').classList.remove('hidden');
+                    document.getElementById('screen-welcome').classList.add('hidden');
+                    App.showToast('This department is currently under maintenance', 'info');
+                    return;
+                }
+
+                // Update UI with department data
+                App.updateDepartmentUI();
+                App.router.go('app');
+            }
+        },
+
+        updateDepartmentUI: () => {
+            const dept = App.state.activeDept;
+            
+            // Update navigation
+            document.getElementById('nav-dept-name').innerText = dept.name;
+            document.getElementById('hero-title').innerText = `Ready to pay your ${dept.heroText || 'fees'}?`;
+            document.getElementById('checklist-dept-name').innerText = dept.name;
+            document.getElementById('checklist-dept-detail').innerText = dept.description || 'Secure payment processing';
+            
+            // Update hero image
+            if (dept.heroImage) {
+                document.getElementById('hero-image').src = dept.heroImage;
+            }
+            
+            // Update payment page
+            document.getElementById('p-name').value = App.state.guestName;
+            document.getElementById('disp-phone').innerText = dept.phone || 'N/A';
+            document.getElementById('disp-email').innerText = dept.contactEmail || 'N/A';
+            
+            // Update footer
+            document.getElementById('footer-dept-name').innerText = dept.name;
+            document.getElementById('footer-dept-desc').innerText = dept.description || '';
+            document.getElementById('footer-phone').innerText = dept.phone || '';
+            document.getElementById('footer-email').innerText = dept.contactEmail || '';
+            document.getElementById('footer-address').innerText = dept.address || '';
+            document.getElementById('footer-copyright-dept').innerText = dept.name;
+            
+            // Load payment methods
+            App.ui.loadPaymentMethods();
+            
+            // Load fee types dropdown
+            const feeTypeSelect = document.getElementById('p-fee-type');
+            if (feeTypeSelect && dept.baseFeeTypes) {
+                feeTypeSelect.innerHTML = dept.baseFeeTypes.map(ft => 
+                    `<option value="${ft.id}">${ft.name}</option>`
+                ).join('');
+            }
+        },
+
+        auth: {
+            login: () => {
+                const email = document.getElementById('login-email').value.trim();
+                const password = document.getElementById('login-pass').value.trim();
+
+                // Master admin login
+                if (email === 'master@admin.com' && password === 'admin123') {
+                    App.state.user = { 
+                        role: 'MASTER', 
+                        name: 'System Administrator',
+                        id: 'master'
+                    };
+                    App.router.go('admin');
+                    App.showToast('Welcome Master Admin', 'success');
+                    return;
+                }
+
+                // Department admin login
+                const depts = JSON.parse(localStorage.getItem(DB.DEPTS));
+                const dept = depts.find(d => d.adminEmail === email && d.password === password);
+                
+                if (dept) {
+                    App.state.user = { 
+                        role: 'DEPT', 
+                        name: dept.name + ' Admin',
+                        id: dept.id,
+                        ...dept
+                    };
+                    App.router.go('admin');
+                    App.showToast(`Welcome to ${dept.name}`, 'success');
+                    return;
+                }
+
+                App.showToast('Invalid credentials', 'danger');
+            }
+        },
+
+        router: {
+            go: (screen) => {
+                // Hide all screens
+                ['maint-overlay', 'screen-welcome', 'screen-app', 'screen-login', 'screen-admin'].forEach(id => {
+                    document.getElementById(id).classList.add('hidden');
+                });
+
+                // Show target screen
+                document.getElementById(`screen-${screen}`).classList.remove('hidden');
+
+                // Initialize admin if needed
+                if (screen === 'admin') {
+                    App.ui.loadAdminDashboard();
+                }
+            },
+
+            showView: (viewId) => {
+                // Hide all views in app screen
+                ['view-home', 'view-payment'].forEach(id => {
+                    document.getElementById(id).classList.add('hidden');
+                });
+
+                // Show target view
+                document.getElementById(`view-${viewId}`).classList.remove('hidden');
+
+                // Special handling for payment view
+                if (viewId === 'payment') {
+                    document.getElementById('app-footer').classList.add('hidden');
+                    App.logic.calculateFee();
+                } else {
+                    document.getElementById('app-footer').classList.remove('hidden');
+                }
+            }
+        },
+
+        logic: {
+            calculateFee: () => {
+                const studentType = document.getElementById('p-type').value;
+                const feeTypeId = document.getElementById('p-fee-type').value;
+                const methodCard = document.querySelector('.payment-method-card.selected');
+                
+                if (!methodCard) {
+                    App.showToast('Please select a payment method', 'warning');
+                    return;
+                }
+
+                const dept = App.state.activeDept;
+                const feeType = dept.baseFeeTypes.find(ft => ft.id === feeTypeId);
+                const methodId = methodCard.dataset.methodId;
+                const method = dept.paymentMethods.find(pm => pm.id === methodId);
+
+                if (!feeType || !method) {
+                    App.showToast('Invalid selection', 'error');
+                    return;
+                }
+
+                let baseFee = 0;
+                switch(studentType) {
+                    case 'Regular': baseFee = feeType.regular; break;
+                    case 'Job': baseFee = feeType.job; break;
+                    case 'Other': baseFee = feeType.other; break;
+                }
+
+                const cashoutCharge = Math.ceil((baseFee * method.charge) / 100);
+                const maintenanceFee = dept.maintenanceFee || 10;
+                const serviceTotal = cashoutCharge + maintenanceFee;
+                const total = baseFee + serviceTotal;
+
+                // Update display
+                document.getElementById('fee-type-label').textContent = `Base ${feeType.name}:`;
+                document.getElementById('c-base').textContent = `৳${baseFee}`;
+                document.getElementById('c-method-label').textContent = `${method.name} Charge (${method.charge}%):`;
+                document.getElementById('c-charge').textContent = `৳${cashoutCharge}`;
+                document.getElementById('c-maintenance').textContent = `৳${maintenanceFee}`;
+                document.getElementById('c-service-total').textContent = `৳${serviceTotal}`;
+                document.getElementById('c-total').textContent = `৳${total}`;
+            },
+
+            submitPayment: () => {
+                const sid = document.getElementById('p-sid').value.trim();
+                const trx = document.getElementById('p-trx').value.trim();
+                const studentType = document.getElementById('p-type').value;
+                const feeTypeId = document.getElementById('p-fee-type').value;
+                const methodCard = document.querySelector('.payment-method-card.selected');
+
+                if (!sid || !trx || !methodCard) {
+                    App.showToast('Please fill all required fields', 'warning');
+                    return;
+                }
+
+                const dept = App.state.activeDept;
+                const feeType = dept.baseFeeTypes.find(ft => ft.id === feeTypeId);
+                const methodId = methodCard.dataset.methodId;
+                const method = dept.paymentMethods.find(pm => pm.id === methodId);
+
+                let baseFee = 0;
+                switch(studentType) {
+                    case 'Regular': baseFee = feeType.regular; break;
+                    case 'Job': baseFee = feeType.job; break;
+                    case 'Other': baseFee = feeType.other; break;
+                }
+                const cashoutCharge = Math.ceil((baseFee * method.charge) / 100);
+                const maintenanceFee = dept.maintenanceFee || 10;
+                const total = baseFee + cashoutCharge + maintenanceFee;
+
+                const payments = JSON.parse(localStorage.getItem(DB.PAYMENTS));
+                const newPayment = {
+                    id: 'pay_' + Date.now(),
+                    deptId: dept.id,
+                    deptName: dept.name,
+                    studentId: sid,
+                    studentName: App.state.guestName,
+                    studentType: studentType,
+                    feeType: feeType.name,
+                    baseFee: baseFee,
+                    method: method.name,
+                    methodNumber: method.number,
+                    cashoutCharge: cashoutCharge,
+                    maintenanceFee: maintenanceFee,
+                    totalAmount: total,
+                    transactionId: trx,
+                    date: new Date().toISOString(),
+                    status: 'completed',
+                    customData: {}
+                };
+
+                payments.push(newPayment);
+                localStorage.setItem(DB.PAYMENTS, JSON.stringify(payments));
+
+                // Save student if not exists
+                App.saveStudentRecord(sid, studentType);
+
+                // Show confirmation
+                App.ui.showConfirmation(newPayment);
+                
+                // Clear form
+                setTimeout(() => {
+                    document.getElementById('pay-form').reset();
+                    document.getElementById('p-name').value = App.state.guestName;
+                    document.querySelectorAll('.payment-method-card.selected').forEach(card => {
+                        card.classList.remove('selected');
+                    });
+                    App.logic.calculateFee();
+                }, 3000);
+            },
+
+            saveStudentRecord: (studentId, studentType) => {
+                const students = JSON.parse(localStorage.getItem(DB.STUDENTS));
+                const exists = students.find(s => s.studentId === studentId && s.deptId === App.state.activeDept.id);
+                
+                if (!exists) {
+                    students.push({
+                        id: 'stu_' + Date.now(),
+                        deptId: App.state.activeDept.id,
+                        studentId: studentId,
+                        name: App.state.guestName,
+                        email: '',
+                        phone: '',
+                        address: '',
+                        type: studentType,
+                        registered: new Date().toISOString(),
+                        totalPayments: 1
+                    });
+                    localStorage.setItem(DB.STUDENTS, JSON.stringify(students));
+                }
+            },
+
+            addDept: () => {
+                const name = document.getElementById('new-dept-name').value.trim();
+                const email = document.getElementById('new-dept-email').value.trim();
+                const pass = document.getElementById('new-dept-pass').value;
+                const heroText = document.getElementById('new-dept-hero').value.trim() || 'fees';
+                const heroImage = document.getElementById('new-dept-image').value.trim() || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png';
+
+                if (!name || !email || !pass) {
+                    App.showToast('Please fill all required fields', 'warning');
+                    return;
+                }
+
+                const depts = JSON.parse(localStorage.getItem(DB.DEPTS));
+                const newDept = {
+                    id: 'dept_' + Date.now(),
+                    name: name,
+                    adminEmail: email,
+                    password: pass,
+                    heroText: heroText,
+                    heroImage: heroImage,
+                    description: `Secure payment system for ${name}`,
+                    contactEmail: email,
+                    phone: '+880 XXX-XXXXXX',
+                    address: 'Bangladesh',
+                    maintenance: false,
+                    maintenanceFee: 10,
+                    paymentMethods: [
+                        { id: 'pm_' + Date.now() + 1, name: 'bKash', number: '01XXXXXXXXX', charge: 1.85, logo: '' },
+                        { id: 'pm_' + Date.now() + 2, name: 'Nagad', number: '01XXXXXXXXX', charge: 1.2, logo: '' }
+                    ],
+                    baseFeeTypes: [
+                        { id: 'ft_' + Date.now() + 1, name: 'Exam Fee', regular: 2500, job: 3000, other: 3500 },
+                        { id: 'ft_' + Date.now() + 2, name: 'Semester Fee', regular: 5000, job: 6000, other: 7000 }
+                    ],
+                    customFields: []
+                };
+
+                depts.push(newDept);
+                localStorage.setItem(DB.DEPTS, JSON.stringify(depts));
+                
+                App.ui.loadMasterData();
+                App.showToast(`Department "${name}" created successfully`, 'success');
+                
+                // Clear form
+                ['new-dept-name', 'new-dept-email', 'new-dept-pass', 'new-dept-hero', 'new-dept-image'].forEach(id => {
+                    document.getElementById(id).value = '';
+                });
+            },
+
+            saveDeptSettings: () => {
+                const name = document.getElementById('set-dept-name').value.trim();
+                const desc = document.getElementById('set-desc').value.trim();
+                const phone = document.getElementById('set-phone').value.trim();
+                const email = document.getElementById('set-email').value.trim();
+                const address = document.getElementById('set-address').value.trim();
+                const heroImage = document.getElementById('set-hero-image').value.trim();
+                const maintenance = document.getElementById('dept-maint-toggle').checked;
+
+                const depts = JSON.parse(localStorage.getItem(DB.DEPTS));
+                const deptIndex = depts.findIndex(d => d.id === App.state.user.id);
+                
+                if (deptIndex === -1) return;
+
+                depts[deptIndex].name = name;
+                depts[deptIndex].description = desc;
+                depts[deptIndex].phone = phone;
+                depts[deptIndex].contactEmail = email;
+                depts[deptIndex].address = address;
+                if (heroImage) depts[deptIndex].heroImage = heroImage;
+                depts[deptIndex].maintenance = maintenance;
+                
+                localStorage.setItem(DB.DEPTS, JSON.stringify(depts));
+                
+                App.state.user = { ...App.state.user, ...depts[deptIndex] };
+                App.showToast('Settings saved successfully', 'success');
+            },
+
+            addPaymentMethod: () => {
+                const name = document.getElementById('pm-name').value.trim();
+                const number = document.getElementById('pm-number').value.trim();
+                const charge = parseFloat(document.getElementById('pm-charge').value);
+                const logo = document.getElementById('pm-logo').value.trim();
+
+                if (!name || !number || isNaN(charge)) {
+                    App.showToast('Please fill all required fields', 'warning');
+                    return;
+                }
+
+                const depts = JSON.parse(localStorage.getItem(DB.DEPTS));
+                const deptIndex = depts.findIndex(d => d.id === App.state.user.id);
+                
+                if (deptIndex === -1) return;
+
+                const newMethod = {
+                    id: 'method_' + Date.now(),
+                    name: name,
+                    number: number,
+                    charge: charge,
+                    logo: logo || ''
+                };
+
+                depts[deptIndex].paymentMethods.push(newMethod);
+                localStorage.setItem(DB.DEPTS, JSON.stringify(depts));
+                
+                App.state.user = { ...App.state.user, ...depts[deptIndex] };
+                
+                App.ui.loadPaymentMethodsList();
+                App.showToast(`Payment method "${name}" added`, 'success');
+                
+                ['pm-name', 'pm-number', 'pm-charge', 'pm-logo'].forEach(id => {
+                    document.getElementById(id).value = '';
+                });
+            },
+
+            saveFeeSettings: () => {
+                const maintenanceFee = parseInt(document.getElementById('set-maintenance').value);
+                const feeTypes = App.ui.collectBaseFeeTypes();
+
+                const depts = JSON.parse(localStorage.getItem(DB.DEPTS));
+                const deptIndex = depts.findIndex(d => d.id === App.state.user.id);
+                
+                if (deptIndex === -1) return;
+
+                depts[deptIndex].maintenanceFee = maintenanceFee;
+                depts[deptIndex].baseFeeTypes = feeTypes;
+                localStorage.setItem(DB.DEPTS, JSON.stringify(depts));
+                
+                App.state.user = { ...App.state.user, ...depts[deptIndex] };
+                App.ui.loadFeeSettings();
+                App.showToast('Fee settings saved successfully', 'success');
+            },
+
+            saveStudent: () => {
+                const id = document.getElementById('student-id').value;
+                const studentId = document.getElementById('student-sid').value.trim();
+                const name = document.getElementById('student-name').value.trim();
+                const email = document.getElementById('student-email').value.trim();
+                const phone = document.getElementById('student-phone').value.trim();
+                const address = document.getElementById('student-address').value.trim();
+                const type = document.getElementById('student-type').value;
+
+                if (!studentId || !name) {
+                    App.showToast('Student ID and Name are required', 'warning');
+                    return;
+                }
+
+                const students = JSON.parse(localStorage.getItem(DB.STUDENTS));
+                
+                if (id) {
+                    const index = students.findIndex(s => s.id === id);
+                    if (index !== -1) {
+                        students[index] = {
+                            ...students[index],
+                            studentId: studentId,
+                            name: name,
+                            email: email,
+                            phone: phone,
+                            address: address,
+                            type: type
+                        };
+                    }
+                } else {
+                    const newStudent = {
+                        id: 'stu_' + Date.now(),
+                        deptId: App.state.user.id,
+                        studentId: studentId,
+                        name: name,
+                        email: email,
+                        phone: phone,
+                        address: address,
+                        type: type,
+                        registered: new Date().toISOString(),
+                        totalPayments: 0
+                    };
+                    students.push(newStudent);
+                }
+
+                localStorage.setItem(DB.STUDENTS, JSON.stringify(students));
+                App.ui.loadStudentTable();
+                
+                bootstrap.Modal.getInstance(document.getElementById('studentModal')).hide();
+                App.showToast('Student saved successfully', 'success');
+                
+                ['student-id', 'student-sid', 'student-name', 'student-email', 'student-phone', 'student-address'].forEach(fieldId => {
+                    document.getElementById(fieldId).value = '';
+                });
+            },
+
+            deleteStudent: (studentId) => {
+                if (!confirm('Are you sure you want to delete this student?')) return;
+                
+                const students = JSON.parse(localStorage.getItem(DB.STUDENTS));
+                const filtered = students.filter(s => s.id !== studentId);
+                localStorage.setItem(DB.STUDENTS, JSON.stringify(filtered));
+                
+                App.ui.loadStudentTable();
+                App.showToast('Student deleted successfully', 'success');
+            },
+
+            generateReceipt: () => {
+                const paymentId = document.getElementById('receipt-payment').value;
+                const validUntil = document.getElementById('receipt-valid').value;
+                
+                if (!paymentId) {
+                    App.showToast('Please select a payment', 'warning');
+                    return;
+                }
+
+                const payments = JSON.parse(localStorage.getItem(DB.PAYMENTS));
+                const payment = payments.find(p => p.id === paymentId);
+                
+                if (!payment) {
+                    App.showToast('Payment not found', 'error');
+                    return;
+                }
+
+                const config = JSON.parse(localStorage.getItem(DB.CONFIG));
+                const receiptNo = config.receiptCounter + 1;
+                config.receiptCounter = receiptNo;
+                localStorage.setItem(DB.CONFIG, JSON.stringify(config));
+
+                App.state.currentPayment = payment;
+                const receiptHTML = App.ui.generateReceiptHTML(payment, receiptNo, validUntil);
+                document.getElementById('receipt-preview').innerHTML = receiptHTML;
+                
+                document.getElementById('print-receipt').classList.remove('hidden');
+                document.getElementById('save-pdf').classList.remove('hidden');
+            },
+
+            addCustomField: () => {
+                const label = document.getElementById('cf-label').value.trim();
+                const type = document.getElementById('cf-type').value;
+                const options = document.getElementById('cf-options').value.trim();
+
+                if (!label) {
+                    App.showToast('Please enter field label', 'warning');
+                    return;
+                }
+
+                const depts = JSON.parse(localStorage.getItem(DB.DEPTS));
+                const deptIndex = depts.findIndex(d => d.id === App.state.user.id);
+                
+                if (deptIndex === -1) return;
+
+                const newField = {
+                    id: 'field_' + Date.now(),
+                    label: label,
+                    type: type,
+                    options: options ? options.split(',').map(o => o.trim()) : []
+                };
+
+                depts[deptIndex].customFields.push(newField);
+                localStorage.setItem(DB.DEPTS, JSON.stringify(depts));
+                
+                App.state.user = { ...App.state.user, ...depts[deptIndex] };
+                App.ui.renderBuilderList();
+                App.showToast(`Field "${label}" added`, 'success');
+                
+                document.getElementById('cf-label').value = '';
+                document.getElementById('cf-options').value = '';
+            }
+        },
+
+        ui: {
+            initTheme: () => {
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                document.documentElement.setAttribute('data-bs-theme', savedTheme);
+                App.ui.updateThemeIcon(savedTheme);
+            },
+
+            toggleTheme: () => {
+                const currentTheme = document.documentElement.getAttribute('data-bs-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-bs-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                App.ui.updateThemeIcon(newTheme);
+            },
+
+            updateThemeIcon: (theme) => {
+                const icon = document.querySelector('.theme-toggle-btn i');
+                if (icon) {
+                    icon.className = theme === 'light' ? 'bi bi-moon-stars' : 'bi bi-sun';
+                }
+            },
+
+            loadAdminDashboard: () => {
+                const user = App.state.user;
+                document.getElementById('admin-role-badge').textContent = 
+                    user.role === 'MASTER' ? 'Master Admin' : 'Department Admin';
+                document.getElementById('admin-dept-name').textContent = 
+                    user.role === 'DEPT' ? user.name : 'System Management';
+
+                if (user.role === 'MASTER') {
+                    document.querySelectorAll('.dept-only').forEach(el => el.style.display = 'none');
+                    document.querySelectorAll('.master-only').forEach(el => el.style.display = 'block');
+                    App.ui.switchAdminTab('master');
+                } else {
+                    document.querySelectorAll('.master-only').forEach(el => el.style.display = 'none');
+                    document.querySelectorAll('.dept-only').forEach(el => el.style.display = 'block');
+                    App.ui.switchAdminTab('dashboard');
+                    App.ui.loadDepartmentData();
+                }
+
+                App.ui.loadStatistics();
+            },
+
+            switchAdminTab: (tabId) => {
+                document.querySelectorAll('.admin-view').forEach(el => {
+                    el.classList.add('hidden');
+                });
+
+                document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+                document.querySelectorAll('#admin-tabs .nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+
+                const btnMap = {
+                    'dashboard': 'Dashboard',
+                    'payments': 'Student Payments',
+                    'students': 'Manage Students',
+                    'methods': 'Payment Methods',
+                    'fees': 'Fee Settings',
+                    'builder': 'Form Builder',
+                    'receipts': 'Generate Receipts',
+                    'settings': 'Settings',
+                    'master': 'Departments'
+                };
+
+                const buttons = document.querySelectorAll('#admin-tabs .nav-link');
+                buttons.forEach(btn => {
+                    if (btn.textContent.includes(btnMap[tabId])) {
+                        btn.classList.add('active');
+                    }
+                });
+
+                switch(tabId) {
+                    case 'payments': App.ui.loadPaymentTable(); break;
+                    case 'students': App.ui.loadStudentTable(); break;
+                    case 'methods': App.ui.loadPaymentMethodsList(); break;
+                    case 'fees': App.ui.loadFeeSettings(); break;
+                    case 'builder': App.ui.renderBuilderList(); break;
+                    case 'receipts': App.ui.loadReceiptPayments(); break;
+                    case 'master': App.ui.loadMasterData(); break;
+                }
+            },
+
+            loadStatistics: () => {
+                const user = App.state.user;
+                const payments = JSON.parse(localStorage.getItem(DB.PAYMENTS) || '[]');
+                const students = JSON.parse(localStorage.getItem(DB.STUDENTS) || '[]');
+                
+                let filteredPayments = payments;
+                let filteredStudents = students;
+                
+                if (user.role === 'DEPT') {
+                    filteredPayments = payments.filter(p => p.deptId === user.id);
+                    filteredStudents = students.filter(s => s.deptId === user.id);
+                }
+
+                document.getElementById('stat-total').textContent = filteredPayments.length;
+                document.getElementById('stat-students').textContent = filteredStudents.length;
+                
+                const totalRevenue = filteredPayments.reduce((sum, p) => sum + p.totalAmount, 0);
+                document.getElementById('stat-rev').textContent = `৳${totalRevenue}`;
+                
+                const activeMethods = user.paymentMethods ? user.paymentMethods.length : 0;
+                document.getElementById('stat-methods').textContent = activeMethods;
+
+                const today = new Date().toDateString();
+                const todayPayments = filteredPayments.filter(p => 
+                    new Date(p.date).toDateString() === today
+                );
+                document.getElementById('stat-today').textContent = todayPayments.length;
+
+                const thisMonth = new Date().getMonth();
+                const thisYear = new Date().getFullYear();
+                const monthPayments = filteredPayments.filter(p => {
+                    const paymentDate = new Date(p.date);
+                    return paymentDate.getMonth() === thisMonth && 
+                           paymentDate.getFullYear() === thisYear;
+                });
+                document.getElementById('stat-month').textContent = monthPayments.length;
+
+                App.ui.loadRecentPayments(filteredPayments.slice(-5).reverse());
+            },
+
+            loadRecentPayments: (payments) => {
+                const tbody = document.getElementById('recent-payments');
+                tbody.innerHTML = payments.map(p => `
+                    <tr>
+                        <td>${new Date(p.date).toLocaleDateString()}</td>
+                        <td class="fw-bold">${p.studentName}</td>
+                        <td>${p.studentId}</td>
+                        <td><span class="badge bg-primary">${p.studentType}</span></td>
+                        <td class="fw-bold text-success">৳${p.totalAmount}</td>
+                        <td><span class="badge bg-success">Completed</span></td>
+                    </tr>
+                `).join('');
+            },
+
+            loadPaymentMethods: () => {
+                const container = document.getElementById('payment-methods-container');
+                const dept = App.state.activeDept;
+                
+                if (!dept.paymentMethods || dept.paymentMethods.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-12">
+                            <div class="alert alert-warning">No payment methods available</div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = dept.paymentMethods.map(method => `
+                    <div class="col-md-4">
+                        <div class="payment-method-card" onclick="App.ui.selectPaymentMethod('${method.id}')" data-method-id="${method.id}">
+                            ${method.logo ? 
+                                `<img src="${method.logo}" class="payment-method-logo" alt="${method.name}">` :
+                                `<div class="payment-method-logo text-center">
+                                    <i class="bi bi-wallet2 fs-1 text-primary"></i>
+                                </div>`
+                            }
+                            <h6 class="fw-bold mb-2">${method.name}</h6>
+                            <p class="small text-muted mb-2">Send Money and save the Transaction ID</p>
+                            <p class="mb-0"><strong>Number:</strong> ${method.number}</p>
+                        </div>
+                    </div>
+                `).join('');
+
+                if (dept.paymentMethods.length > 0) {
+                    setTimeout(() => {
+                        App.ui.selectPaymentMethod(dept.paymentMethods[0].id);
+                    }, 100);
+                }
+            },
+
+            selectPaymentMethod: (methodId) => {
+                document.querySelectorAll('.payment-method-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+
+                const card = document.querySelector(`[data-method-id="${methodId}"]`);
+                if (card) {
+                    card.classList.add('selected');
+                }
+
+                App.logic.calculateFee();
+            },
+
+            loadPaymentMethodsList: () => {
+                const container = document.getElementById('payment-methods-list');
+                const methods = App.state.user.paymentMethods || [];
+                
+                if (methods.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-12">
+                            <div class="alert alert-info">No payment methods added yet</div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = methods.map((method, index) => `
+                    <div class="col-md-6">
+                        <div class="glass-card p-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h6 class="fw-bold mb-1">${method.name}</h6>
+                                    <p class="text-muted small mb-1">Number: ${method.number}</p>
+                                    <p class="text-muted small mb-0">Charge: ${method.charge}%</p>
+                                </div>
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-primary" onclick="App.ui.editPaymentMethod(${index})">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-outline-danger" onclick="App.ui.deletePaymentMethod(${index})">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            loadStudentTable: () => {
+                const students = JSON.parse(localStorage.getItem(DB.STUDENTS) || '[]');
+                const deptStudents = students.filter(s => s.deptId === App.state.user.id);
+                
+                const tbody = document.getElementById('student-table');
+                tbody.innerHTML = deptStudents.map((student, index) => `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td class="fw-bold">${student.studentId}</td>
+                        <td>${student.name}</td>
+                        <td>${student.email || 'N/A'}</td>
+                        <td>${student.phone || 'N/A'}</td>
+                        <td><span class="badge bg-primary">${student.type}</span></td>
+                        <td>${new Date(student.registered).toLocaleDateString()}</td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-primary me-1" onclick="App.ui.editStudent('${student.id}')">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="App.logic.deleteStudent('${student.id}')">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            },
+
+            openStudentModal: (studentId = null) => {
+                const modalTitle = document.getElementById('studentModalTitle');
+                const modal = new bootstrap.Modal(document.getElementById('studentModal'));
+                
+                if (studentId) {
+                    modalTitle.textContent = 'Edit Student';
+                    const students = JSON.parse(localStorage.getItem(DB.STUDENTS));
+                    const student = students.find(s => s.id === studentId);
+                    
+                    if (student) {
+                        document.getElementById('student-id').value = student.id;
+                        document.getElementById('student-sid').value = student.studentId;
+                        document.getElementById('student-name').value = student.name;
+                        document.getElementById('student-email').value = student.email || '';
+                        document.getElementById('student-phone').value = student.phone || '';
+                        document.getElementById('student-address').value = student.address || '';
+                        document.getElementById('student-type').value = student.type;
+                    }
+                } else {
+                    modalTitle.textContent = 'Add Student';
+                    ['student-id', 'student-sid', 'student-name', 'student-email', 'student-phone', 'student-address'].forEach(id => {
+                        document.getElementById(id).value = '';
+                    });
+                }
+                
+                modal.show();
+            },
+
+            editStudent: (studentId) => {
+                App.ui.openStudentModal(studentId);
+            },
+
+            loadPaymentTable: () => {
+                const payments = JSON.parse(localStorage.getItem(DB.PAYMENTS) || '[]');
+                const deptPayments = payments.filter(p => p.deptId === App.state.user.id);
+                
+                const tbody = document.getElementById('payment-table');
+                tbody.innerHTML = deptPayments.map((payment, index) => `
+                    <tr>
+                        <td class="ps-4">${new Date(payment.date).toLocaleDateString()}</td>
+                        <td class="fw-bold">${payment.studentName}</td>
+                        <td>${payment.studentId}</td>
+                        <td><span class="badge bg-primary">${payment.studentType}</span></td>
+                        <td>${payment.feeType}</td>
+                        <td>${payment.method}</td>
+                        <td><code>${payment.transactionId}</code></td>
+                        <td class="fw-bold text-success">৳${payment.totalAmount}</td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-primary" onclick="App.ui.editPayment('${payment.id}')">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button class="btn btn-outline-info" onclick="App.ui.viewReceipt('${payment.id}')">
+                                    <i class="bi bi-receipt"></i>
+                                </button>
+                                <button class="btn btn-outline-danger" onclick="App.ui.deletePayment('${payment.id}')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            },
+
+            editPayment: (paymentId) => {
+                const payments = JSON.parse(localStorage.getItem(DB.PAYMENTS));
+                const payment = payments.find(p => p.id === paymentId);
+                
+                if (payment) {
+                    document.getElementById('edit-name').value = payment.studentName;
+                    document.getElementById('edit-sid').value = payment.studentId;
+                    document.getElementById('edit-amount').value = payment.totalAmount;
+                    document.getElementById('edit-trx').value = payment.transactionId;
+                    document.getElementById('edit-status').value = payment.status;
+                    
+                    document.getElementById('edit-name').dataset.paymentId = paymentId;
+                    
+                    const modal = new bootstrap.Modal(document.getElementById('paymentEditModal'));
+                    modal.show();
+                }
+            },
+
+            deletePayment: (paymentId) => {
+                if (!confirm('Are you sure you want to delete this payment?')) return;
+                
+                const payments = JSON.parse(localStorage.getItem(DB.PAYMENTS));
+                const filtered = payments.filter(p => p.id !== paymentId);
+                localStorage.setItem(DB.PAYMENTS, JSON.stringify(filtered));
+                
+                App.ui.loadPaymentTable();
+                App.showToast('Payment deleted successfully', 'success');
+            },
+
+            loadFeeSettings: () => {
+                const dept = App.state.user;
+                document.getElementById('set-maintenance').value = dept.maintenanceFee || 10;
+                
+                const container = document.getElementById('base-fee-types-container');
+                container.innerHTML = dept.baseFeeTypes.map((feeType, index) => `
+                    <div class="border rounded p-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="fw-bold mb-0">${feeType.name}</h6>
+                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="App.ui.removeBaseFeeType(${index})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-4">
+                                <label class="small">Regular</label>
+                                <input type="number" class="form-control fee-regular" value="${feeType.regular}" data-index="${index}">
+                            </div>
+                            <div class="col-4">
+                                <label class="small">Job Holder</label>
+                                <input type="number" class="form-control fee-job" value="${feeType.job}" data-index="${index}">
+                            </div>
+                            <div class="col-4">
+                                <label class="small">Other</label>
+                                <input type="number" class="form-control fee-other" value="${feeType.other}" data-index="${index}">
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                App.ui.updateFeeTable();
+            },
+
+            collectBaseFeeTypes: () => {
+                const feeTypes = [...App.state.user.baseFeeTypes];
+                const regularInputs = document.querySelectorAll('.fee-regular');
+                const jobInputs = document.querySelectorAll('.fee-job');
+                const otherInputs = document.querySelectorAll('.fee-other');
+                
+                regularInputs.forEach((input, index) => {
+                    if (feeTypes[index]) {
+                        feeTypes[index].regular = parseInt(input.value) || 0;
+                    }
+                });
+                
+                jobInputs.forEach((input, index) => {
+                    if (feeTypes[index]) {
+                        feeTypes[index].job = parseInt(input.value) || 0;
+                    }
+                });
+                
+                otherInputs.forEach((input, index) => {
+                    if (feeTypes[index]) {
+                        feeTypes[index].other = parseInt(input.value) || 0;
+                    }
+                });
+                
+                return feeTypes;
+            },
+
+            addBaseFeeType: () => {
+                const name = prompt('Enter fee type name (e.g., Library Fee, Lab Fee):');
+                if (!name) return;
+                
+                const depts = JSON.parse(localStorage.getItem(DB.DEPTS));
+                const deptIndex = depts.findIndex(d => d.id === App.state.user.id);
+                
+                if (deptIndex === -1) return;
+                
+                const newFeeType = {
+                    id: 'ft_' + Date.now(),
+                    name: name,
+                    regular: 0,
+                    job: 0,
+                    other: 0
+                };
+                
+                depts[deptIndex].baseFeeTypes.push(newFeeType);
+                localStorage.setItem(DB.DEPTS, JSON.stringify(depts));
+                
+                App.state.user = { ...App.state.user, ...depts[deptIndex] };
+                App.ui.loadFeeSettings();
+                App.showToast(`Fee type "${name}" added`, 'success');
+            },
+
+            removeBaseFeeType: (index) => {
+                if (!confirm('Are you sure you want to remove this fee type?')) return;
+                
+                const depts = JSON.parse(localStorage.getItem(DB.DEPTS));
+                const deptIndex = depts.findIndex(d => d.id === App.state.user.id);
+                
+                if (deptIndex === -1) return;
+                
+                depts[deptIndex].baseFeeTypes.splice(index, 1);
+                localStorage.setItem(DB.DEPTS, JSON.stringify(depts));
+                
+                App.state.user = { ...App.state.user, ...depts[deptIndex] };
+                App.ui.loadFeeSettings();
+                App.showToast('Fee type removed', 'success');
+            },
+
+            updateFeeTable: () => {
+                const dept = App.state.user;
+                const tbody = document.getElementById('fee-table-body');
+                
+                tbody.innerHTML = dept.baseFeeTypes.map(feeType => `
+                    <tr>
+                        <td class="fw-bold">${feeType.name}</td>
+                        <td>৳${feeType.regular}</td>
+                        <td>৳${feeType.job}</td>
+                        <td>৳${feeType.other}</td>
+                    </tr>
+                `).join('');
+            },
+
+            renderBuilderList: () => {
+                const fields = App.state.user.customFields || [];
+                const container = document.getElementById('custom-field-list');
+                
+                if (fields.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-4">
+                            <i class="bi bi-pencil-square display-1 text-muted"></i>
+                            <p class="text-muted mt-2">No custom fields added yet</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = fields.map((field, index) => `
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="fw-bold">${field.label}</span>
+                            <span class="badge bg-secondary ms-2">${field.type}</span>
+                            ${field.options.length > 0 ? 
+                                `<small class="text-muted ms-2">Options: ${field.options.join(', ')}</small>` : 
+                                ''
+                            }
+                        </div>
+                        <button onclick="App.ui.removeCustomField(${index})" class="btn btn-sm text-danger">
+                            <i class="bi bi-x-circle-fill"></i>
+                        </button>
+                    </li>
+                `).join('');
+            },
+
+            toggleOptionsInput: () => {
+                const type = document.getElementById('cf-type').value;
+                const group = document.getElementById('cf-options-group');
+                group.classList.toggle('hidden', type !== 'select');
+            },
+
+            removeCustomField: (index) => {
+                if (!confirm('Are you sure you want to remove this field?')) return;
+                
+                const depts = JSON.parse(localStorage.getItem(DB.DEPTS));
+                const deptIndex = depts.findIndex(d => d.id === App.state.user.id);
+                
+                if (deptIndex === -1) return;
+                
+                depts[deptIndex].customFields.splice(index, 1);
+                localStorage.setItem(DB.DEPTS, JSON.stringify(depts));
+                
+                App.state.user = { ...App.state.user, ...depts[deptIndex] };
+                App.ui.renderBuilderList();
+                App.showToast('Field removed', 'success');
+            },
+
+            loadReceiptPayments: () => {
+                const payments = JSON.parse(localStorage.getItem(DB.PAYMENTS) || '[]');
+                const deptPayments = payments.filter(p => p.deptId === App.state.user.id);
+                const select = document.getElementById('receipt-payment');
+                
+                select.innerHTML = '<option value="">Select a payment...</option>' +
+                    deptPayments.map(p => `
+                        <option value="${p.id}">
+                            ${p.studentName} - ${p.studentId} - ৳${p.totalAmount} - ${new Date(p.date).toLocaleDateString()}
+                        </option>
+                    `).join('');
+                
+                const defaultDate = new Date();
+                defaultDate.setDate(defaultDate.getDate() + 30);
+                document.getElementById('receipt-valid').value = defaultDate.toISOString().split('T')[0];
+            },
+
+            generateReceiptHTML: (payment, receiptNo, validUntil) => {
+                const dept = App.state.user;
+                const validDate = new Date(validUntil).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+                
+                return `
+                    <div class="receipt-header">
+                        <h1 style="font-size: 36px; font-weight: bold; margin: 0; color: white;">${dept.name}</h1>
+                        <p style="font-size: 18px; color: rgba(255,255,255,0.9); margin: 10px 0 0;">Official Payment Receipt</p>
+                    </div>
+                    <div class="receipt-body">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 30px 0; padding: 30px; background: #f8fafc; border-radius: 12px;">
+                            <div>
+                                <h6 style="font-weight: 600; color: #64748b; margin-bottom: 10px; font-size: 14px;">FROM</h6>
+                                <p style="font-weight: bold; margin: 0 0 5px;">${dept.name}</p>
+                                <p style="color: #64748b; margin: 0 0 5px; font-size: 14px;">${dept.address}</p>
+                                <p style="color: #64748b; margin: 0 0 5px; font-size: 14px;">${dept.phone}</p>
+                                <p style="color: #64748b; margin: 0; font-size: 14px;">${dept.contactEmail}</p>
+                            </div>
+                            <div>
+                                <h6 style="font-weight: 600; color: #64748b; margin-bottom: 10px; font-size: 14px;">TO</h6>
+                                <p style="font-weight: bold; margin: 0 0 5px;">${payment.studentName}</p>
+                                <p style="color: #64748b; margin: 0 0 5px; font-size: 14px;">Student ID: ${payment.studentId}</p>
+                                <p style="color: #64748b; margin: 0 0 5px; font-size: 14px;">Type: ${payment.studentType} Student</p>
+                                <p style="color: #64748b; margin: 0; font-size: 14px;">Transaction: ${payment.transactionId}</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin: 30px 0;">
+                            <p style="margin: 5px 0;"><strong>Receipt No:</strong> #${receiptNo}</p>
+                            <p style="margin: 5px 0;"><strong>Receipt Date:</strong> ${new Date().toLocaleDateString()}</p>
+                            <p style="margin: 5px 0;"><strong>Valid Till:</strong> ${validDate}</p>
+                        </div>
+                        
+                        <div style="margin: 30px 0;">
+                            <h6 style="font-weight: 600; margin-bottom: 15px; font-size: 16px;">Payment Details</h6>
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: #f1f5f9;">
+                                        <th style="padding: 15px; text-align: left; font-weight: 600; color: #475569; border-bottom: 2px solid #e2e8f0;">Description</th>
+                                        <th style="padding: 15px; text-align: left; font-weight: 600; color: #475569; border-bottom: 2px solid #e2e8f0;">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;">Base ${payment.feeType} (${payment.studentType})</td>
+                                        <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;">৳${payment.baseFee}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;">Maintenance Charge</td>
+                                        <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;">৳${payment.maintenanceFee}</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;">Cashout Fee (${payment.method})</td>
+                                        <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;">৳${payment.cashoutCharge}</td>
+                                    </tr>
+                                    <tr style="font-weight: bold;">
+                                        <td style="padding: 15px; border-bottom: 2px solid #e2e8f0;">Total Amount</td>
+                                        <td style="padding: 15px; border-bottom: 2px solid #e2e8f0;">৳${payment.totalAmount}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div style="margin: 30px 0;">
+                            <h6 style="font-weight: 600; margin-bottom: 15px; font-size: 16px;">Payment Information</h6>
+                            <div style="background: #f8fafc; padding: 15px; border-radius: 8px;">
+                                <p style="margin: 0 0 5px;"><strong>Method:</strong> ${payment.method}</p>
+                                <p style="margin: 0 0 5px;"><strong>Account:</strong> ${payment.methodNumber}</p>
+                                <p style="margin: 0;"><strong>Transaction ID:</strong> ${payment.transactionId}</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin: 50px 0; padding-top: 20px; border-top: 1px dashed #cbd5e1; text-align: center;">
+                            <p style="margin-bottom: 30px;">This is a computer generated receipt and does not require a physical signature.</p>
+                            <div style="border-top: 1px solid #e2e8f0; padding-top: 20px; max-width: 300px; margin: 0 auto;">
+                                <p style="font-weight: bold; margin: 0;">${dept.name} Administration</p>
+                                <p style="color: #64748b; font-size: 14px; margin: 5px 0 0;">Authorized Signatory</p>
+                            </div>
+                        </div>
+                        
+                        <div style="border-top: 2px solid #e2e8f0; padding-top: 30px; margin-top: 30px; text-align: center;">
+                            <p style="color: #64748b; font-size: 14px; margin: 0;">
+                                For any queries, contact: ${dept.phone} | ${dept.contactEmail}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            },
+
+            printReceipt: () => {
+                window.print();
+            },
+
+            saveAsPDF: () => {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF('p', 'mm', 'a4');
+                
+                const receiptElement = document.querySelector('.receipt-container');
+                
+                // Add title
+                doc.setFontSize(24);
+                doc.setTextColor(79, 70, 229);
+                doc.text('OFFICIAL PAYMENT RECEIPT', 105, 20, { align: 'center' });
+                
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                
+                // Add receipt details
+                doc.text(`Receipt No: #${App.state.receiptCounter}`, 20, 40);
+                doc.text(`Date: ${new Date().toLocaleDateString()}`, 20, 48);
+                doc.text(`Department: ${App.state.user.name}`, 20, 56);
+                
+                // Add payment details
+                if (App.state.currentPayment) {
+                    const payment = App.state.currentPayment;
+                    doc.text(`Student: ${payment.studentName}`, 20, 70);
+                    doc.text(`Student ID: ${payment.studentId}`, 20, 78);
+                    doc.text(`Transaction ID: ${payment.transactionId}`, 20, 86);
+                    
+                    // Add table
+                    doc.autoTable({
+                        startY: 100,
+                        head: [['Description', 'Amount']],
+                        body: [
+                            [`Base ${payment.feeType}`, `৳${payment.baseFee}`],
+                            ['Maintenance Charge', `৳${payment.maintenanceFee}`],
+                            [`${payment.method} Charge`, `৳${payment.cashoutCharge}`],
+                            ['TOTAL', `৳${payment.totalAmount}`]
+                        ],
+                        theme: 'grid',
+                        headStyles: { fillColor: [79, 70, 229] }
+                    });
+                }
+                
+                // Add footer
+                doc.setFontSize(10);
+                doc.text('This is a computer generated receipt.', 105, 280, { align: 'center' });
+                
+                // Save PDF
+                doc.save(`receipt-${App.state.receiptCounter}.pdf`);
+            },
+
+            showConfirmation: (payment) => {
+                const confirmationHTML = `
+                    <div class="confirmation-modal">
+                        <div class="confirmation-content">
+                            <div class="confirmation-icon">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                            <h3 class="fw-bold mb-3">Payment Successful!</h3>
+                            <p class="text-muted mb-4">Your payment has been submitted successfully.</p>
+                            <div class="bg-light p-3 rounded mb-4">
+                                <p class="mb-2"><strong>Transaction ID:</strong> ${payment.transactionId}</p>
+                                <p class="mb-2"><strong>Amount:</strong> ৳${payment.totalAmount}</p>
+                                <p class="mb-0"><strong>Status:</strong> <span class="badge bg-success">Completed</span></p>
+                            </div>
+                            <button onclick="this.parentElement.parentElement.remove()" class="btn btn-primary">
+                                OK
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.insertAdjacentHTML('beforeend', confirmationHTML);
+                
+                setTimeout(() => {
+                    const modal = document.querySelector('.confirmation-modal');
+                    if (modal) modal.remove();
+                }, 5000);
+            },
+
+            loadDepartmentData: () => {
+                const dept = App.state.user;
+                
+                document.getElementById('set-dept-name').value = dept.name;
+                document.getElementById('set-desc').value = dept.description || '';
+                document.getElementById('set-phone').value = dept.phone || '';
+                document.getElementById('set-email').value = dept.contactEmail || '';
+                document.getElementById('set-address').value = dept.address || '';
+                document.getElementById('set-hero-image').value = dept.heroImage || '';
+                document.getElementById('dept-maint-toggle').checked = dept.maintenance || false;
+            },
+
+            loadMasterData: () => {
+                const depts = JSON.parse(localStorage.getItem(DB.DEPTS));
+                const payments = JSON.parse(localStorage.getItem(DB.PAYMENTS));
+                const students = JSON.parse(localStorage.getItem(DB.STUDENTS));
+                
+                const tbody = document.getElementById('dept-list-body');
+                tbody.innerHTML = depts.map(dept => {
+                    const deptPayments = payments.filter(p => p.deptId === dept.id).length;
+                    const deptStudents = students.filter(s => s.deptId === dept.id).length;
+                    const status = dept.maintenance ? 
+                        '<span class="badge bg-warning">Maintenance</span>' : 
+                        '<span class="badge bg-success">Active</span>';
+                    
+                    return `
+                        <tr>
+                            <td class="ps-3 fw-bold">${dept.name}</td>
+                            <td>${dept.adminEmail}</td>
+                            <td><span class="badge bg-primary">${deptStudents}</span></td>
+                            <td><span class="badge bg-success">${deptPayments}</span></td>
+                            <td>${status}</td>
+                            <td class="text-end pe-3">
+                                <button class="btn btn-sm btn-outline-dark me-1" onclick="App.ui.editMasterDept('${dept.id}')">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="App.ui.deleteMasterDept('${dept.id}')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            },
+
+            editMasterDept: (deptId) => {
+                const depts = JSON.parse(localStorage.getItem(DB.DEPTS));
+                const deptIndex = depts.findIndex(d => d.id === deptId);
+                
+                if (deptIndex !== -1) {
+                    const dept = depts[deptIndex];
+                    const newName = prompt('Edit Department Name:', dept.name);
+                    if (newName) {
+                        depts[deptIndex].name = newName;
+                        localStorage.setItem(DB.DEPTS, JSON.stringify(depts));
+                        App.ui.loadMasterData();
+                        App.showToast('Department updated', 'success');
+                    }
+                }
+            },
+
+            deleteMasterDept: (deptId) => {
+                if (!confirm('Are you sure? This will delete the department and all its data.')) return;
+                
+                const depts = JSON.parse(localStorage.getItem(DB.DEPTS));
+                const filtered = depts.filter(d => d.id !== deptId);
+                localStorage.setItem(DB.DEPTS, JSON.stringify(filtered));
+                
+                App.ui.loadMasterData();
+                App.showToast('Department deleted', 'success');
+            },
+
+            exportPaymentsCSV: () => {
+                const payments = JSON.parse(localStorage.getItem(DB.PAYMENTS) || '[]');
+                const deptPayments = payments.filter(p => p.deptId === App.state.user.id);
+                
+                if (deptPayments.length === 0) {
+                    App.showToast('No payments to export', 'warning');
+                    return;
+                }
+                
+                const headers = ['Date', 'Student Name', 'Student ID', 'Type', 'Fee Type', 'Method', 'Transaction ID', 'Amount'];
+                const rows = deptPayments.map(p => [
+                    new Date(p.date).toLocaleDateString(),
+                    p.studentName,
+                    p.studentId,
+                    p.studentType,
+                    p.feeType,
+                    p.method,
+                    p.transactionId,
+                    `৳${p.totalAmount}`
+                ]);
+                
+                const csvContent = [
+                    headers.join(','),
+                    ...rows.map(row => row.join(','))
+                ].join('\n');
+                
+                const blob = new Blob([csvContent], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `payments-${new Date().toISOString().split('T')[0]}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                App.showToast('CSV exported successfully', 'success');
+            },
+
+            exportPaymentsPDF: () => {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF('p', 'mm', 'a4');
+                const payments = JSON.parse(localStorage.getItem(DB.PAYMENTS) || '[]');
+                const deptPayments = payments.filter(p => p.deptId === App.state.user.id);
+                
+                // Title
+                doc.setFontSize(20);
+                doc.setTextColor(79, 70, 229);
+                doc.text('PAYMENT REPORT', 105, 20, { align: 'center' });
+                
+                doc.setFontSize(12);
+                doc.setTextColor(0, 0, 0);
+                doc.text(`Department: ${App.state.user.name}`, 20, 35);
+                doc.text(`Generated: ${new Date().toLocaleDateString()}`, 20, 42);
+                doc.text(`Total Payments: ${deptPayments.length}`, 20, 49);
+                
+                // Table
+                const tableData = deptPayments.map(p => [
+                    new Date(p.date).toLocaleDateString(),
+                    p.studentName,
+                    p.studentId,
+                    p.feeType,
+                    p.method,
+                    `৳${p.totalAmount}`
+                ]);
+                
+                doc.autoTable({
+                    startY: 60,
+                    head: [['Date', 'Student', 'ID', 'Fee Type', 'Method', 'Amount']],
+                    body: tableData,
+                    theme: 'grid',
+                    headStyles: { fillColor: [79, 70, 229] },
+                    footStyles: { fillColor: [241, 245, 249] },
+                    foot: [['', '', '', '', 'Total', `৳${deptPayments.reduce((sum, p) => sum + p.totalAmount, 0)}`]]
+                });
+                
+                doc.save(`payments-report-${new Date().toISOString().split('T')[0]}.pdf`);
+                App.showToast('PDF exported successfully', 'success');
+            },
+
+            generatePaymentReportPDF: () => {
+                App.ui.exportPaymentsPDF();
+            },
+
+            showToast: (message, type = 'info') => {
+                const toastId = 'toast-' + Date.now();
+                const toastHTML = `
+                    <div id="${toastId}" class="position-fixed bottom-0 end-0 p-3" style="z-index: 1055">
+                        <div class="toast show" role="alert">
+                            <div class="toast-header bg-${type} text-white">
+                                <strong class="me-auto">Notification</strong>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                            </div>
+                            <div class="toast-body">
+                                ${message}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.insertAdjacentHTML('beforeend', toastHTML);
+                
+                setTimeout(() => {
+                    const toast = document.getElementById(toastId);
+                    if (toast) toast.remove();
+                }, 3000);
+            }
+        },
+
+        showToast: (message, type = 'info') => {
+            App.ui.showToast(message, type);
+        }
+    };
+
+    // Initialize app when page loads
+    window.onload = App.init;
+</script>
+
+</body>
+</html
